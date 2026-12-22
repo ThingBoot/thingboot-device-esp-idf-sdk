@@ -1,0 +1,41 @@
+[sections:tb_zephyr_settings]
+entries:
+    settings_handler_static+
+
+[sections:tb_zephyr_hb]
+entries:
+    bt_mesh_hb_cb+
+
+[sections:tb_zephyr_beacon]
+entries:
+    bt_mesh_beacon_cb+
+
+[sections:tb_zephyr_subnet]
+entries:
+    bt_mesh_subnet_cb+
+
+[sections:tb_zephyr_app_key]
+entries:
+    bt_mesh_app_key_cb+
+
+[scheme:tb_zephyr_mesh]
+entries:
+    tb_zephyr_settings -> flash_rodata
+    tb_zephyr_hb -> flash_rodata
+    tb_zephyr_beacon -> flash_rodata
+    tb_zephyr_subnet -> flash_rodata
+    tb_zephyr_app_key -> flash_rodata
+
+[mapping:tb_zephyr_mesh_rodata]
+archive: *
+entries:
+    * (tb_zephyr_mesh);
+        tb_zephyr_settings -> flash_rodata KEEP() ALIGN(4, pre) SURROUND(settings_handler_static)
+    * (tb_zephyr_mesh);
+        tb_zephyr_hb -> flash_rodata KEEP() ALIGN(4, pre) SURROUND(bt_mesh_hb_cb)
+    * (tb_zephyr_mesh);
+        tb_zephyr_beacon -> flash_rodata KEEP() ALIGN(4, pre) SURROUND(bt_mesh_beacon_cb)
+    * (tb_zephyr_mesh);
+        tb_zephyr_subnet -> flash_rodata KEEP() ALIGN(4, pre) SURROUND(bt_mesh_subnet_cb)
+    * (tb_zephyr_mesh);
+        tb_zephyr_app_key -> flash_rodata KEEP() ALIGN(4, pre) SURROUND(bt_mesh_app_key_cb)
