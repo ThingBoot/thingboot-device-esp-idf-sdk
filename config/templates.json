@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "templates": [
+    {
+      "id": "common",
+      "file": "common.conf",
+      "includes": [],
+      "match": {}
+    },
+    {
+      "id": "mcu/esp32c2-26mhz-4mb",
+      "file": "mcu/esp32c2.conf",
+      "includes": ["common"],
+      "match": {
+        "mcu": "esp32c2",
+        "xtal_mhz": 26,
+        "flash_mb": 4
+      }
+    },
+    {
+      "id": "scene/ble",
+      "file": "scenes/ble.conf",
+      "includes": [],
+      "match": {
+        "addon": "ble"
+      }
+    },
+    {
+      "id": "scene/ble_mesh_c2",
+      "file": "scenes/ble_mesh_c2.conf",
+      "includes": ["mcu/esp32c2-26mhz-4mb", "scene/ble"],
+      "match": {
+        "mcu": "esp32c2",
+        "scene": "ble_mesh",
+        "topology": "direct"
+      }
+    },
+    {
+      "id": "scene/ble_mesh_c2_multihop",
+      "file": "scenes/ble_mesh_c2_multihop.conf",
+      "includes": ["scene/ble_mesh_c2"],
+      "match": {
+        "mcu": "esp32c2",
+        "scene": "ble_mesh",
+        "topology": "multihop"
+      }
+    }
+  ]
+}
